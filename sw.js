@@ -5,10 +5,10 @@ const save = async (req, res) => {
   if (res.ok) (await caches.open(CACHE)).put(req, res.clone());
   return res;
 };
-// Save both screens up front, so the Words tab works offline even if it was never opened.
+// Save every screen up front, so each works offline even if it was never opened.
 const saveScreens = async () => {
   const cache = await caches.open(CACHE);
-  for (const page of ['./', './words.html']) {
+  for (const page of ['./', './words.html', './widget.html']) {
     const res = await fetch(page);
     if (!res.ok) continue;
     await cache.put(page, res.clone());
